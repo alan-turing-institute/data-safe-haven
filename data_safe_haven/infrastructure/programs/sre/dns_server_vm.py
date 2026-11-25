@@ -93,7 +93,7 @@ class SREDnsServerVMComponent(ComponentResource):
                 admin_password=props.admin_password,
                 admin_username=props.admin_username,
                 b64cloudinit=cloud_init.apply(b64encode),
-                data_collection_rule_id=props.data_collection_rule_id,
+                #data_collection_rule_id=props.data_collection_rule_id,
                 data_collection_endpoint_id=props.data_collection_endpoint_id,
                 ip_address_private=props.subnet_ip_addresses[0],
                 location=props.location,

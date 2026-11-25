@@ -251,7 +251,7 @@ class SREDnsServerComponent(ComponentResource):
             SREDnsServerVMProps(
                 adguardhome_yaml_content=adguard_adguardhome_yaml_contents,
                 admin_password=password_admin.result,
-                data_collection_rule_id=props.data_collection_rule_id,
+                #data_collection_rule_id=props.data_collection_rule_id,
                 data_collection_endpoint_id=props.data_collection_endpoint_id,
                 dockerhub_credentials=props.dockerhub_credentials,
                 entrypoint_sh_content=adguard_entrypoint_sh_reader.file_contents(),

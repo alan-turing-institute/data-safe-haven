@@ -51,6 +51,7 @@ def firewall_props_internet_enabled(
     subnet_user_services_gitea_mirror: network.GetSubnetResult,
     subnet_user_services_software_repositories: network.GetSubnetResult,
     subnet_workspaces: network.GetSubnetResult,
+    subnet_hedgedoc_containerapp: network.GetSubnetResult,
 ) -> SREFirewallProps:
     return SREFirewallProps(
         allow_workspace_internet=True,
@@ -68,6 +69,7 @@ def firewall_props_internet_enabled(
         subnet_user_services_gitea_mirror=subnet_user_services_gitea_mirror,
         subnet_user_services_software_repositories=subnet_user_services_software_repositories,
         subnet_workspaces=subnet_workspaces,
+        subnet_hedgedoc_containerapp=subnet_hedgedoc_containerapp,
     )
 
 
@@ -87,6 +89,7 @@ def firewall_props_internet_disabled(
     subnet_user_services_gitea_mirror: network.GetSubnetResult,
     subnet_user_services_software_repositories: network.GetSubnetResult,
     subnet_workspaces: network.GetSubnetResult,
+    subnet_hedgedoc_containerapp: network.GetSubnetResult,
 ) -> SREFirewallProps:
     return SREFirewallProps(
         allow_workspace_internet=False,
@@ -104,6 +107,7 @@ def firewall_props_internet_disabled(
         subnet_user_services_gitea_mirror=subnet_user_services_gitea_mirror,
         subnet_user_services_software_repositories=subnet_user_services_software_repositories,
         subnet_workspaces=subnet_workspaces,
+        subnet_hedgedoc_containerapp=subnet_hedgedoc_containerapp,
     )
 
 
@@ -137,9 +141,10 @@ class TestSREFirewallComponent:
                 if rule_collection["name"] == "workspaces-allow-all"
             ]
 
+            # There are application rules for: 1) dns-sidecar, 2) apt, 3) clamav, 4) guacamole, 5) identity, 6) hedgedoc
             assert (
-                len(application_rule_collections) == 5
-            )  # There are application rules for: 1) dns-sidecar, 2) apt, 3) clamav, 4) guacamole, 5) identity
+                len(application_rule_collections) == 6
+            )
             assert len(allow_internet_collection) == 1
 
         pulumi.Output.all(
@@ -167,7 +172,7 @@ class TestSREFirewallComponent:
             application_rule_collections = args[0]
             network_rule_collections = args[1]
 
-            expected_network_rules = 1
+            expected_network_rules = 2
             assert len(application_rule_collections) > 0
             assert len(network_rule_collections) == expected_network_rules
 

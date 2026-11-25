@@ -1229,6 +1229,55 @@ class SRENetworkingComponent(ComponentResource):
             opts=child_opts,
             tags=child_tags,
         )
+
+        self.nsg_hedgedoc_container_app = network.NetworkSecurityGroup(
+            f"{self._name}_nsg_hedgedoc_container_app",
+            location=props.location,
+            network_security_group_name=f"{stack_name}-nsg-hedgedoc_container_app",
+            resource_group_name=props.resource_group_name,
+            security_rules=[
+                # Inbound
+                network.SecurityRuleArgs(
+                    name="AllowAllInbound",
+                    priority=100,
+                    direction=network.SecurityRuleDirection.INBOUND,
+                    access=network.SecurityRuleAccess.ALLOW,
+                    protocol=network.SecurityRuleProtocol.ASTERISK,
+                    source_address_prefix="*",
+                    source_port_range="*",
+                    destination_address_prefix="*",
+                    destination_port_range="*",
+                ),
+                # Outbound
+                network.SecurityRuleArgs(
+                    access=network.SecurityRuleAccess.ALLOW,
+                    description="Allow outbound connections to container registries over the internet.",
+                    destination_address_prefix="Internet",
+                    destination_port_ranges=[Ports.HTTP, Ports.HTTPS],
+                    direction=network.SecurityRuleDirection.OUTBOUND,
+                    name="AllowAppContainerRegistriesOutbound",
+                    priority=NetworkingPriorities.EXTERNAL_INTERNET,
+                    protocol=network.SecurityRuleProtocol.TCP,
+                    source_address_prefix=SREIpRanges.hedgedoc_containerapp.prefix,
+                    source_port_range="*",
+                ),
+                network.SecurityRuleArgs(
+                    access=network.SecurityRuleAccess.ALLOW,
+                    description="Allow all outbound.",
+                    destination_address_prefix="*",
+                    destination_port_range="*",
+                    direction=network.SecurityRuleDirection.OUTBOUND,
+                    name="AllowAllOutbound",
+                    priority=100,
+                    protocol=network.SecurityRuleProtocol.ASTERISK,
+                    source_address_prefix="*",
+                    source_port_range="*",
+                ),
+            ],
+            opts=child_opts,
+            tags=child_tags,
+        )
+
         self.nsg_user_services_databases = network.NetworkSecurityGroup(
             f"{self._name}_nsg_user_services_databases",
             location=props.location,
@@ -1661,6 +1710,7 @@ class SRENetworkingComponent(ComponentResource):
             "GuacamoleContainersSupportSubnet"
         )
         self.subnet_identity_containers_name = "IdentityContainersSubnet"
+        self.subnet_hedgedoc_containerapp_name = "HedgedocContainerAppSubnet"
         self.subnet_monitoring_name = "MonitoringSubnet"
         self.subnet_user_services_containers_name = "UserServicesContainersSubnet"
         self.subnet_user_services_gitea_mirror_name = "UserServicesGiteaMirrorSubnet"
@@ -1914,6 +1964,11 @@ class SRENetworkingComponent(ComponentResource):
         )
         self.subnet_identity_containers = network.get_subnet_output(
             subnet_name=self.subnet_identity_containers_name,
+            resource_group_name=props.resource_group_name,
+            virtual_network_name=sre_virtual_network.name,
+        )
+        self.subnet_hedgedoc_containerapp = network.get_subnet_output(
+            subnet_name=self.subnet_hedgedoc_containerapp_name,
             resource_group_name=props.resource_group_name,
             virtual_network_name=sre_virtual_network.name,
         )
@@ -2449,6 +2504,22 @@ class SRENetworkingComponent(ComponentResource):
                 name=self.subnet_identity_containers_name,
                 network_security_group=network.NetworkSecurityGroupArgs(
                     id=self.nsg_identity_containers.id
+                ),
+                route_table=network.RouteTableArgs(id=self.route_table.id),
+            ),
+            # Hedgedoc container app
+            network.SubnetArgs(
+                address_prefix=SREIpRanges.hedgedoc_containerapp.prefix,
+                delegations=[
+                    network.DelegationArgs(
+                        name="SubnetDelegationContainerApps",
+                        service_name="Microsoft.App/environments",
+                        type="Microsoft.Network/virtualNetworks/subnets/delegations",
+                    ),
+                ],
+                name=self.subnet_hedgedoc_containerapp_name,
+                network_security_group=network.NetworkSecurityGroupArgs(
+                    id=self.nsg_hedgedoc_container_app.id
                 ),
                 route_table=network.RouteTableArgs(id=self.route_table.id),
             ),

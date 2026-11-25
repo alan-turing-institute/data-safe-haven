@@ -31,7 +31,7 @@ class AzureServiceTag(StrEnum):
     INTERNET = "Internet"
     AZURE_RESOURCE_MANAGER = "AzureResourceManager"
     AZURE_ACTIVE_DIRECTORY = "AzureActiveDirectory"
-
+    AZURE_CONTAINER_REGISTRY = "AzureContainerRegistry"
 
 @verify(UNIQUE)
 class DatabaseSystem(StrEnum):
@@ -63,7 +63,8 @@ class FirewallPriorities(int, Enum):
     """Priorities for firewall rules."""
 
     # All sources: 1000-1099
-    ALL = 1000
+    DNS_ALL = 1000
+    HEDGEDOC_ALL = 1050
     # SHM sources: 2000-2999
     SHM_IDENTITY_SERVERS = 2000
     # SRE sources: 3000-3999
@@ -74,8 +75,9 @@ class FirewallPriorities(int, Enum):
     SRE_IDENTITY_CONTAINERS = 3400
     SRE_USER_SERVICES_GITEA_MIRROR = 3500
     SRE_USER_SERVICES_SOFTWARE_REPOSITORIES = 3600
-    SRE_WORKSPACES = 3700
-    SRE_WORKSPACES_DENY = 3750
+    SRE_QUAY_CONTAINERS = 3700
+    SRE_WORKSPACES = 3800
+    SRE_WORKSPACES_DENY = 3850
 
 
 @verify(UNIQUE)
@@ -190,6 +192,22 @@ class PermittedDomains(tuple[str, ...], Enum):
         "api.snapcraft.io",
         "*.snapcraftcontent.com",
     )
+    QUAY_CONTAINER_REGISTRY = ("quay.io", "*.quay.io",)
+
+    CONTAINER_APP = (
+        "mcr.microsoft.com",
+        "*.data.mcr.microsoft.com",
+        "packages.aks.azure.com",
+        "mirror.azureedge.net",
+        "*.blob.core.windows.ne",
+        "login.microsoft.com",
+        "login.microsoft.com",
+    )
+
+    CONTAINER_APP_HEDGEDOC = (
+        *CONTAINER_APP,
+        *CONTAINER_APP,
+    )
 
     @classmethod
     def all(cls, mapping: dict[str, str]) -> tuple[str, ...]:
@@ -211,6 +229,9 @@ class PermittedDomains(tuple[str, ...], Enum):
                 + cls.SOFTWARE_REPOSITORIES_GITHUB
                 + cls.UBUNTU_KEYSERVER
                 + cls.UBUNTU_SNAPCRAFT
+                + cls.QUAY_CONTAINER_REGISTRY
+                + cls.CONTAINER_APP
+                + cls.CONTAINER_APP_HEDGEDOC
             )
         )
 

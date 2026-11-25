@@ -49,6 +49,9 @@ class TestSREIpRanges:
         assert SREIpRanges.user_services_gitea_mirror == AzureIPv4Range(
             "10.0.3.32", "10.0.3.39"
         )
+        assert SREIpRanges.hedgedoc_containerapp == AzureIPv4Range(
+            "10.0.3.64", "10.0.3.95"
+        )
 
 
 class TestSREDnsIpRanges:

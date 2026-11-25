@@ -41,6 +41,7 @@ class SREFirewallProps:
             Input[network.GetSubnetResult] | None
         ),
         subnet_workspaces: Input[network.GetSubnetResult],
+        subnet_hedgedoc_containerapp: Input[network.GetSubnetResult],
     ) -> None:
         self.allow_workspace_internet = allow_workspace_internet
         self.location = location
@@ -90,6 +91,9 @@ class SREFirewallProps:
         self.subnet_workspaces_prefixes = Output.from_input(subnet_workspaces).apply(
             get_address_prefixes_from_subnet
         )
+        self.subnet_hedgedoc_containerapp_prefixes = Output.from_input(
+            subnet_hedgedoc_containerapp
+        ).apply(get_address_prefixes_from_subnet)
 
 
 class SREFirewallComponent(ComponentResource):
@@ -230,6 +234,29 @@ class SREFirewallComponent(ComponentResource):
                     ),
                 ],
             ),
+            # See the following for the required Container App rules
+            # https://learn.microsoft.com/en-gb/azure/container-apps/use-azure-firewall?utm_source=chatgpt.com
+            network.AzureFirewallApplicationRuleCollectionArgs(
+                action=network.AzureFirewallRCActionArgs(
+                    type=network.AzureFirewallRCActionType.ALLOW
+                ),
+                name="hedgedoc-application-allow",
+                priority=FirewallPriorities.SRE_QUAY_CONTAINERS,
+                rules=[
+                    network.AzureFirewallApplicationRuleArgs(
+                        description="Allow Hedgedoc access to container app and registry application resources",
+                        name="AllowHedgedocAppResources",
+                        protocols=[
+                            network.AzureFirewallApplicationRuleProtocolArgs(
+                                port=int(Ports.HTTPS),
+                                protocol_type=network.AzureFirewallApplicationRuleProtocolType.HTTPS,
+                            )
+                        ],
+                        source_addresses=props.subnet_hedgedoc_containerapp_prefixes,
+                        target_fqdns=PermittedDomains.CONTAINER_APP_HEDGEDOC,
+                    ),
+                ],
+            ),
             network.AzureFirewallApplicationRuleCollectionArgs(
                 action=network.AzureFirewallRCActionArgs(
                     type=network.AzureFirewallRCActionType.ALLOW
@@ -276,7 +303,7 @@ class SREFirewallComponent(ComponentResource):
                     type=network.AzureFirewallRCActionType.ALLOW
                 ),
                 name="dns-sidecar-allow",
-                priority=FirewallPriorities.ALL,
+                priority=FirewallPriorities.DNS_ALL,
                 rules=[
                     network.AzureFirewallNetworkRuleArgs(
                         description="Enables access to the Azure Resource Manager from the DNS Sidecar.",
@@ -293,6 +320,33 @@ class SREFirewallComponent(ComponentResource):
                         name="allow-azure-active-directory",
                         protocols=[network.AzureFirewallNetworkRuleProtocol.TCP],
                         source_addresses=props.subnet_dns_sidecar_prefixes,
+                    ),
+                ],
+            ),
+            # See the following for the required Container App rules
+            # https://learn.microsoft.com/en-gb/azure/container-apps/use-azure-firewall?utm_source=chatgpt.com
+            network.AzureFirewallNetworkRuleCollectionArgs(
+                action=network.AzureFirewallRCActionArgs(
+                    type=network.AzureFirewallRCActionType.ALLOW
+                ),
+                name="hedgedoc-network-allow",
+                priority=FirewallPriorities.HEDGEDOC_ALL,
+                rules=[
+                    network.AzureFirewallNetworkRuleArgs(
+                        description="Allow Hedgedoc access to Azure Active Directory",
+                        name="AllowHedgedocNetActiveDirectory",
+                        destination_addresses=[AzureServiceTag.AZURE_ACTIVE_DIRECTORY],
+                        destination_ports=[Ports.HTTPS],
+                        protocols=[network.AzureFirewallNetworkRuleProtocol.TCP],
+                        source_addresses=props.subnet_hedgedoc_containerapp_prefixes,
+                    ),
+                    network.AzureFirewallNetworkRuleArgs(
+                        description="Allow Hedgedoc access to Azure Container Registry",
+                        name="AllowHedgedocNetContainerRegistry",
+                        destination_addresses=[AzureServiceTag.AZURE_CONTAINER_REGISTRY],
+                        destination_ports=[Ports.HTTPS],
+                        protocols=[network.AzureFirewallNetworkRuleProtocol.TCP],
+                        source_addresses=props.subnet_hedgedoc_containerapp_prefixes,
                     ),
                 ],
             ),

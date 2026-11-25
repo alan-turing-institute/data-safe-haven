@@ -293,6 +293,14 @@ def subnet_workspaces() -> network.GetSubnetResult:
 
 
 @fixture
+def subnet_hedgedoc_containerapp() -> network.GetSubnetResult:
+    return network.GetSubnetResult(
+        address_prefix=SREIpRanges.hedgedoc_containerapp.prefix,
+        id="subnet_hedgedoc_containerapp_id",
+    )
+
+
+@fixture
 def subnet_monitoring() -> network.GetSubnetResult:
     return network.GetSubnetResult(
         address_prefix=SREIpRanges.monitoring.prefix,
@@ -409,7 +417,8 @@ def dns(
         SREDnsServerProps(
             allow_workspace_internet=False,
             data_collection_endpoint_id=monitoring_elements.data_collection_endpoint.id,
-            data_collection_rule_id=monitoring_elements.data_collection_rule_vms.id,
+            data_collection_rule_id=None,
+            #data_collection_rule_id=monitoring_elements.data_collection_rule_vms.id,
             dockerhub_credentials=dockerhub_credentials,
             location=location,
             resource_group_name=resource_group.name,

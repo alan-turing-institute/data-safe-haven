@@ -157,7 +157,8 @@ class DeclarativeSRE:
             SREDnsServerProps(
                 allow_workspace_internet=self.config.sre.allow_workspace_internet,
                 data_collection_endpoint_id=monitoring_elements.data_collection_endpoint.id,
-                data_collection_rule_id=monitoring_elements.data_collection_rule_vms.id,
+                data_collection_rule_id=None,
+                #data_collection_rule_id=monitoring_elements.data_collection_rule_vms.id,
                 dockerhub_credentials=dockerhub_credentials,
                 location=self.config.azure.location,
                 resource_group_name=resource_group.name,
@@ -239,6 +240,7 @@ class DeclarativeSRE:
                 subnet_user_services_gitea_mirror=networking.subnet_user_services_gitea_mirror,
                 subnet_user_services_software_repositories=networking.subnet_user_services_software_repositories,
                 subnet_workspaces=networking.subnet_workspaces,
+                subnet_hedgedoc_containerapp=networking.subnet_hedgedoc_containerapp,
             ),
             tags=self.tags,
         )
@@ -408,6 +410,7 @@ class DeclarativeSRE:
                 subnet_containers=networking.subnet_user_services_containers,
                 subnet_containers_support=networking.subnet_user_services_containers_support,
                 subnet_gitea_mirrors=networking.subnet_user_services_gitea_mirror,
+                subnet_hedgedoc=networking.subnet_hedgedoc_containerapp,
                 subnet_databases=networking.subnet_user_services_databases,
                 subnet_software_repositories=networking.subnet_user_services_software_repositories,
                 subnet_software_repositories_support=networking.subnet_user_services_software_repositories_support,
@@ -454,7 +457,8 @@ class DeclarativeSRE:
             SREWorkspacesProps(
                 admin_password=data.password_workspace_admin,
                 apt_proxy_server_hostname=apt_proxy_server.hostname,
-                data_collection_rule_id=monitoring_elements.data_collection_rule_vms.id,
+                data_collection_rule_id=None,
+                #data_collection_rule_id=monitoring_elements.data_collection_rule_vms.id,
                 data_collection_endpoint_id=monitoring_elements.data_collection_endpoint.id,
                 location=self.config.azure.location,
                 maintenance_configuration_id=monitoring_elements.maintenance_configuration.id,

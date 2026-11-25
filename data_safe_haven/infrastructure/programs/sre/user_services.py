@@ -60,6 +60,7 @@ class SREUserServicesProps:
         subnet_containers: Input[network.GetSubnetResult],
         subnet_containers_support: Input[network.GetSubnetResult],
         subnet_gitea_mirrors: Input[network.GetSubnetResult],
+        subnet_hedgedoc: Input[network.GetSubnetResult],
         subnet_databases: Input[network.GetSubnetResult],
         log_level: Input[str],
         subnet_software_repositories: Input[network.GetSubnetResult] | None,
@@ -98,6 +99,9 @@ class SREUserServicesProps:
             subnet_containers_support
         ).apply(get_id_from_subnet)
         self.subnet_databases_id = Output.from_input(subnet_databases).apply(
+            get_id_from_subnet
+        )
+        self.subnet_hedgedoc_id = Output.from_input(subnet_hedgedoc).apply(
             get_id_from_subnet
         )
         self.db_server_shared_username = (
@@ -221,7 +225,7 @@ class SREUserServicesComponent(ComponentResource):
             "sre_hedgedoc_server",
             stack_name,
             SREHedgeDocServerProps(
-                containers_subnet_id=props.subnet_containers_id,
+                hedgedoc_subnet_id=props.subnet_hedgedoc_id,
                 db_server_shared=self.db_server_shared,
                 db_server_shared_password=props.db_server_shared_password,
                 dns_server_ip=props.dns_server_ip,
@@ -294,7 +298,7 @@ class SREUserServicesComponent(ComponentResource):
 
     def get_dns_sidecar_targets(self) -> list[SupportsDnsSidecar]:
         """Container instances whose DNS records the DNS sidecar should maintain"""
-        targets: list[SupportsDnsSidecar] = [self.gitea_server, self.hedgedoc_server]
+        targets: list[SupportsDnsSidecar] = [self.gitea_server]
         if self.mirror_monitor is not None:
             targets.append(self.mirror_monitor)
         # Nexus is only deployed for some package categories

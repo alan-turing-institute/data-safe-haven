@@ -147,96 +147,97 @@ class SREMonitoringElementsComponent(ComponentResource):
         )
 
         # Create a data collection rule for VM logs
-        self.data_collection_rule_vms = monitor.DataCollectionRule(
-            f"{self._name}_data_collection_rule_vms",
-            data_collection_rule_name=f"{stack_name}-{self._name}-dcr-vms",
-            data_collection_endpoint_id=self.data_collection_endpoint.id,  # used by Logs Ingestion API
-            destinations=monitor.DataCollectionRuleDestinationsArgs(
-                log_analytics=[
-                    monitor.LogAnalyticsDestinationArgs(
-                        name=self.workspace_analytics.workspace.name,
-                        workspace_resource_id=self.workspace_analytics.workspace.id,
-                    )
-                ],
-            ),
-            data_flows=[
-                monitor.DataFlowArgs(
-                    destinations=[self.workspace_analytics.workspace.name],
-                    streams=[
-                        monitor.KnownDataFlowStreams.MICROSOFT_PERF,
-                    ],
-                    transform_kql="source",
-                    output_stream=monitor.KnownDataFlowStreams.MICROSOFT_PERF,
-                ),
-                monitor.DataFlowArgs(
-                    destinations=[self.workspace_analytics.workspace.name],
-                    streams=[
-                        monitor.KnownDataFlowStreams.MICROSOFT_SYSLOG,
-                    ],
-                    transform_kql="source",
-                    output_stream=monitor.KnownDataFlowStreams.MICROSOFT_SYSLOG,
-                ),
-            ],
-            data_sources=monitor.DataCollectionRuleDataSourcesArgs(
-                performance_counters=[
-                    monitor.PerfCounterDataSourceArgs(
-                        counter_specifiers=[
-                            "Processor(*)\\% Processor Time",
-                            "Memory(*)\\% Used Memory",
-                            "Logical Disk(*)\\% Used Space",
-                            "System(*)\\Unique Users",
-                        ],
-                        name="LinuxPerfCounters",
-                        sampling_frequency_in_seconds=props.sampling_interval_seconds,
-                        streams=[
-                            monitor.KnownPerfCounterDataSourceStreams.MICROSOFT_PERF,
-                        ],
-                    ),
-                ],
-                syslog=[
-                    monitor.SyslogDataSourceArgs(
-                        facility_names=[
-                            # Note that ASTERISK is not currently working
-                            monitor.KnownSyslogDataSourceFacilityNames.ALERT,
-                            monitor.KnownSyslogDataSourceFacilityNames.AUDIT,
-                            monitor.KnownSyslogDataSourceFacilityNames.AUTH,
-                            monitor.KnownSyslogDataSourceFacilityNames.AUTHPRIV,
-                            monitor.KnownSyslogDataSourceFacilityNames.CLOCK,
-                            monitor.KnownSyslogDataSourceFacilityNames.CRON,
-                            monitor.KnownSyslogDataSourceFacilityNames.DAEMON,
-                            monitor.KnownSyslogDataSourceFacilityNames.FTP,
-                            monitor.KnownSyslogDataSourceFacilityNames.KERN,
-                            monitor.KnownSyslogDataSourceFacilityNames.LPR,
-                            monitor.KnownSyslogDataSourceFacilityNames.MAIL,
-                            monitor.KnownSyslogDataSourceFacilityNames.MARK,
-                            monitor.KnownSyslogDataSourceFacilityNames.NEWS,
-                            monitor.KnownSyslogDataSourceFacilityNames.NOPRI,
-                            monitor.KnownSyslogDataSourceFacilityNames.NTP,
-                            monitor.KnownSyslogDataSourceFacilityNames.SYSLOG,
-                            monitor.KnownSyslogDataSourceFacilityNames.USER,
-                            monitor.KnownSyslogDataSourceFacilityNames.UUCP,
-                        ],
-                        log_levels=SREMonitoringElementsProps.log_level_convert(
-                            LogLevelParser.service_logging_level(
-                                props.log_level, "syslog", None
-                            ),
-                        ),
-                        name="LinuxSyslog",
-                        streams=[monitor.KnownSyslogDataSourceStreams.MICROSOFT_SYSLOG],
-                    ),
-                ],
-            ),
-            location=props.location,
-            resource_group_name=props.resource_group_name,
-            opts=ResourceOptions.merge(
-                child_opts,
-                ResourceOptions(
-                    parent=self.workspace_analytics,
-                    delete_before_replace=True,
-                    aliases=[
-                        f"urn:pulumi:{stack_name}::data-safe-haven::dsh:sre:MonitoringComponent$azure-native:operationalinsights:Workspace$azure-native:monitor:DataCollectionRule::sre_monitoring_data_collection_rule_vms"
-                    ],
-                ),
-            ),
-            tags=child_tags,
-        )
+        self.data_collection_rule_vms = None
+#        self.data_collection_rule_vms = monitor.DataCollectionRule(
+#            f"{self._name}_data_collection_rule_vms",
+#            data_collection_rule_name=f"{stack_name}-{self._name}-dcr-vms",
+#            data_collection_endpoint_id=self.data_collection_endpoint.id,  # used by Logs Ingestion API
+#            destinations=monitor.DataCollectionRuleDestinationsArgs(
+#                log_analytics=[
+#                    monitor.LogAnalyticsDestinationArgs(
+#                        name=self.workspace_analytics.workspace.name,
+#                        workspace_resource_id=self.workspace_analytics.workspace.id,
+#                    )
+#                ],
+#            ),
+#            data_flows=[
+#                monitor.DataFlowArgs(
+#                    destinations=[self.workspace_analytics.workspace.name],
+#                    streams=[
+#                        monitor.KnownDataFlowStreams.MICROSOFT_PERF,
+#                    ],
+#                    transform_kql="source",
+#                    output_stream=monitor.KnownDataFlowStreams.MICROSOFT_PERF,
+#                ),
+#                monitor.DataFlowArgs(
+#                    destinations=[self.workspace_analytics.workspace.name],
+#                    streams=[
+#                        monitor.KnownDataFlowStreams.MICROSOFT_SYSLOG,
+#                    ],
+#                    transform_kql="source",
+#                    output_stream=monitor.KnownDataFlowStreams.MICROSOFT_SYSLOG,
+#                ),
+#            ],
+#            data_sources=monitor.DataCollectionRuleDataSourcesArgs(
+#                performance_counters=[
+#                    monitor.PerfCounterDataSourceArgs(
+#                        counter_specifiers=[
+#                            "Processor(*)\\% Processor Time",
+#                            "Memory(*)\\% Used Memory",
+#                            "Logical Disk(*)\\% Used Space",
+#                            "System(*)\\Unique Users",
+#                        ],
+#                        name="LinuxPerfCounters",
+#                        sampling_frequency_in_seconds=props.sampling_interval_seconds,
+#                        streams=[
+#                            monitor.KnownPerfCounterDataSourceStreams.MICROSOFT_PERF,
+#                        ],
+#                    ),
+#                ],
+#                syslog=[
+#                    monitor.SyslogDataSourceArgs(
+#                        facility_names=[
+#                            # Note that ASTERISK is not currently working
+#                            monitor.KnownSyslogDataSourceFacilityNames.ALERT,
+#                            monitor.KnownSyslogDataSourceFacilityNames.AUDIT,
+#                            monitor.KnownSyslogDataSourceFacilityNames.AUTH,
+#                            monitor.KnownSyslogDataSourceFacilityNames.AUTHPRIV,
+#                            monitor.KnownSyslogDataSourceFacilityNames.CLOCK,
+#                            monitor.KnownSyslogDataSourceFacilityNames.CRON,
+#                            monitor.KnownSyslogDataSourceFacilityNames.DAEMON,
+#                            monitor.KnownSyslogDataSourceFacilityNames.FTP,
+#                            monitor.KnownSyslogDataSourceFacilityNames.KERN,
+#                            monitor.KnownSyslogDataSourceFacilityNames.LPR,
+#                            monitor.KnownSyslogDataSourceFacilityNames.MAIL,
+#                            monitor.KnownSyslogDataSourceFacilityNames.MARK,
+#                            monitor.KnownSyslogDataSourceFacilityNames.NEWS,
+#                            monitor.KnownSyslogDataSourceFacilityNames.NOPRI,
+#                            monitor.KnownSyslogDataSourceFacilityNames.NTP,
+#                            monitor.KnownSyslogDataSourceFacilityNames.SYSLOG,
+#                            monitor.KnownSyslogDataSourceFacilityNames.USER,
+#                            monitor.KnownSyslogDataSourceFacilityNames.UUCP,
+#                        ],
+#                        log_levels=SREMonitoringElementsProps.log_level_convert(
+#                            LogLevelParser.service_logging_level(
+#                                props.log_level, "syslog", None
+#                            ),
+#                        ),
+#                        name="LinuxSyslog",
+#                        streams=[monitor.KnownSyslogDataSourceStreams.MICROSOFT_SYSLOG],
+#                    ),
+#                ],
+#            ),
+#            location=props.location,
+#            resource_group_name=props.resource_group_name,
+#            opts=ResourceOptions.merge(
+#                child_opts,
+#                ResourceOptions(
+#                    parent=self.workspace_analytics,
+#                    delete_before_replace=True,
+#                    aliases=[
+#                        f"urn:pulumi:{stack_name}::data-safe-haven::dsh:sre:MonitoringComponent$azure-native:operationalinsights:Workspace$azure-native:monitor:DataCollectionRule::sre_monitoring_data_collection_rule_vms"
+#                    ],
+#                ),
+#            ),
+#            tags=child_tags,
+#        )
