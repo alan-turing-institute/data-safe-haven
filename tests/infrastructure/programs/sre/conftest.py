@@ -72,6 +72,9 @@ class DataSafeHavenMocks(pulumi.runtime.Mocks):
             # Ensure a value is set for the VirtualNetwork name
             # Otherwise this comes through as None and the tests fail
             state["name"] = state["virtualNetworkName"]
+        elif args.typ == "azure-native:storage:StorageAccount":
+            # Ensure a value is set for the StorageAccount name
+            state["name"] = state["accountName"]
 
         resources = (args.name + "_id", state)
         return resources
@@ -514,6 +517,7 @@ def gitea_server_props(
         db_server_shared=db_server_shared,
         db_server_shared_password="shared-db-password",
         dns_server_ip=dns.ip_address,
+        dns_server_readiness_check=dns.readiness_check,
         dockerhub_credentials=dockerhub_credentials,
         ldap_server_hostname="identity.none",
         ldap_server_port=9999,
@@ -566,6 +570,7 @@ def gitea_mirror_manager_props(
         db_server_shared=db_server_shared,
         db_server_shared_password="shared-db-password",
         dns_server_ip=dns.ip_address,
+        dns_server_readiness_check=dns.readiness_check,
         dockerhub_credentials=dockerhub_credentials,
         gitea_workspace_dns_record=gitea_server_component.dns_record_name,
         location=location,
@@ -621,6 +626,7 @@ def remote_desktop_props(
         allow_paste=True,
         database_password="database_password",
         dns_server_ip=dns.ip_address,
+        dns_server_readiness_check=dns.readiness_check,
         dockerhub_credentials=dockerhub_credentials,
         entra_application_id="entra_application_id",
         entra_application_url="https://entra-application.example.com",
