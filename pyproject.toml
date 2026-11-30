@@ -47,6 +47,7 @@ dependencies = [
   "click==8.5.0",
   "cryptography==50.0.2",
   "fqdn==1.6.0",
+  "phonenumbers==9.0.40",
   "psycopg[binary]==3.1.19", # needed for installation on older MacOS versions
   "pulumi-azure-native==3.29.0",
   "pulumi-azuread==6.11.2",
@@ -198,6 +199,8 @@ module = [
     "dns.*",
     "jwt.*",
     "numpy.*",
+    "phonenumbers",
+    "phonenumbers.*",
     "psycopg.*",
     "pulumi_azure_native.*",
     "pulumi_azuread.*",
