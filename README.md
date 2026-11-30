@@ -67,37 +67,37 @@
 | data\_safe\_haven/infrastructure/components/composite/nfsv3\_storage\_account.py          |       22 |        0 |    100% |           |
 | data\_safe\_haven/infrastructure/components/composite/operational\_insights\_workspace.py |       22 |        0 |    100% |           |
 | data\_safe\_haven/infrastructure/components/composite/postgresql\_database.py             |       32 |        1 |     97% |       107 |
-| data\_safe\_haven/infrastructure/components/composite/virtual\_machine.py                 |       67 |        3 |     96% |135-147, 176 |
+| data\_safe\_haven/infrastructure/components/composite/virtual\_machine.py                 |       68 |        3 |     96% |135-147, 176 |
 | data\_safe\_haven/infrastructure/components/dynamic/\_\_init\_\_.py                       |        4 |        0 |    100% |           |
 | data\_safe\_haven/infrastructure/components/dynamic/blob\_container\_acl.py               |       43 |       18 |     58% |56-68, 76-87, 97-98, 102 |
 | data\_safe\_haven/infrastructure/components/dynamic/dsh\_resource\_provider.py            |       29 |       11 |     62% |41-54, 72-75, 139, 149, 168-170 |
 | data\_safe\_haven/infrastructure/components/dynamic/file\_share\_file.py                  |       74 |       46 |     38% |37-40, 49-76, 85-100, 108-123, 133-135, 138-147 |
 | data\_safe\_haven/infrastructure/components/dynamic/ssl\_certificate.py                   |       95 |       59 |     38% |50-137, 145-163, 173-179, 188-198 |
 | data\_safe\_haven/infrastructure/programs/\_\_init\_\_.py                                 |        3 |        0 |    100% |           |
-| data\_safe\_haven/infrastructure/programs/declarative\_sre.py                             |       73 |       44 |     40% |    68-533 |
+| data\_safe\_haven/infrastructure/programs/declarative\_sre.py                             |       73 |       44 |     40% |    68-539 |
 | data\_safe\_haven/infrastructure/programs/imperative\_shm.py                              |       78 |       55 |     29% |27-31, 39-172, 188-195 |
 | data\_safe\_haven/infrastructure/programs/sre/\_\_init\_\_.py                             |        0 |        0 |    100% |           |
 | data\_safe\_haven/infrastructure/programs/sre/application\_gateway.py                     |       24 |        0 |    100% |           |
-| data\_safe\_haven/infrastructure/programs/sre/apt\_proxy\_server.py                       |       29 |       19 |     34% |34-43, 57-203 |
-| data\_safe\_haven/infrastructure/programs/sre/clamav\_mirror.py                           |       27 |       18 |     33% |33-41, 55-170 |
+| data\_safe\_haven/infrastructure/programs/sre/apt\_proxy\_server.py                       |       30 |       20 |     33% |35-45, 59-206 |
+| data\_safe\_haven/infrastructure/programs/sre/clamav\_mirror.py                           |       28 |       19 |     32% |34-43, 57-175 |
 | data\_safe\_haven/infrastructure/programs/sre/data.py                                     |       93 |        0 |    100% |           |
 | data\_safe\_haven/infrastructure/programs/sre/database\_servers.py                        |       24 |        2 |     92% |     54-69 |
 | data\_safe\_haven/infrastructure/programs/sre/desired\_state.py                           |       50 |       35 |     30% |68-91, 105-234, 238 |
-| data\_safe\_haven/infrastructure/programs/sre/dns\_server.py                              |       47 |        2 |     96% |     96-97 |
-| data\_safe\_haven/infrastructure/programs/sre/dns\_server\_vm.py                          |       42 |        0 |    100% |           |
-| data\_safe\_haven/infrastructure/programs/sre/dns\_sidecar.py                             |       44 |       30 |     32% |73-86, 98-287 |
+| data\_safe\_haven/infrastructure/programs/sre/dns\_server.py                              |       48 |        2 |     96% |     96-97 |
+| data\_safe\_haven/infrastructure/programs/sre/dns\_server\_vm.py                          |       46 |        0 |    100% |           |
+| data\_safe\_haven/infrastructure/programs/sre/dns\_sidecar.py                             |       45 |       31 |     31% |74-88, 100-292 |
 | data\_safe\_haven/infrastructure/programs/sre/entra.py                                    |       26 |       16 |     38% |27-30, 42-121 |
 | data\_safe\_haven/infrastructure/programs/sre/firewall.py                                 |       48 |        0 |    100% |           |
-| data\_safe\_haven/infrastructure/programs/sre/gitea\_mirror\_manager.py                   |       53 |        0 |    100% |           |
-| data\_safe\_haven/infrastructure/programs/sre/gitea\_server.py                            |       56 |        0 |    100% |           |
-| data\_safe\_haven/infrastructure/programs/sre/hedgedoc\_server.py                         |       52 |        0 |    100% |           |
-| data\_safe\_haven/infrastructure/programs/sre/identity.py                                 |       43 |       24 |     44% |59-74, 88-277 |
+| data\_safe\_haven/infrastructure/programs/sre/gitea\_mirror\_manager.py                   |       54 |        0 |    100% |           |
+| data\_safe\_haven/infrastructure/programs/sre/gitea\_server.py                            |       57 |        0 |    100% |           |
+| data\_safe\_haven/infrastructure/programs/sre/hedgedoc\_server.py                         |       53 |        0 |    100% |           |
+| data\_safe\_haven/infrastructure/programs/sre/identity.py                                 |       44 |       25 |     43% |60-76, 90-282 |
 | data\_safe\_haven/infrastructure/programs/sre/monitoring.py                               |       25 |       15 |     40% |26-32, 46-138 |
 | data\_safe\_haven/infrastructure/programs/sre/monitoring\_elements.py                     |       32 |        0 |    100% |           |
 | data\_safe\_haven/infrastructure/programs/sre/networking.py                               |      147 |        2 |     99% |     79-80 |
-| data\_safe\_haven/infrastructure/programs/sre/remote\_desktop.py                          |       49 |        0 |    100% |           |
-| data\_safe\_haven/infrastructure/programs/sre/software\_repositories.py                   |       70 |       11 |     84% |221-454, 471-476 |
-| data\_safe\_haven/infrastructure/programs/sre/user\_services.py                           |       74 |        1 |     99% |       305 |
+| data\_safe\_haven/infrastructure/programs/sre/remote\_desktop.py                          |       50 |        0 |    100% |           |
+| data\_safe\_haven/infrastructure/programs/sre/software\_repositories.py                   |       71 |       11 |     85% |223-457, 474-479 |
+| data\_safe\_haven/infrastructure/programs/sre/user\_services.py                           |       75 |        1 |     99% |       311 |
 | data\_safe\_haven/infrastructure/programs/sre/workspaces.py                               |       52 |       29 |     44% |43-69, 72-78, 92-148 |
 | data\_safe\_haven/infrastructure/project\_manager.py                                      |      272 |      103 |     62% |77-79, 93, 146-148, 169-171, 175-188, 200-208, 230-237, 247-249, 263, 268-270, 274-300, 323, 327-332, 342-344, 359-372, 385-388, 402-407, 416-424, 433-436, 451-461, 476-478 |
 | data\_safe\_haven/logging/\_\_init\_\_.py                                                 |        2 |        0 |    100% |           |
@@ -124,7 +124,7 @@
 | data\_safe\_haven/validators/typer.py                                                     |       24 |        0 |    100% |           |
 | data\_safe\_haven/validators/validators.py                                                |       75 |        0 |    100% |           |
 | data\_safe\_haven/version.py                                                              |        2 |        0 |    100% |           |
-| **TOTAL**                                                                                 | **5774** | **1733** | **70%** |           |
+| **TOTAL**                                                                                 | **5790** | **1737** | **70%** |           |
 
 
 ## Setup coverage badge
