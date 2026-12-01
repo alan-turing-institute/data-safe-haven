@@ -174,7 +174,7 @@ class SREIdentityComponent(ComponentResource):
                     volume_mounts=[],
                 ),
                 containerinstance.ContainerArgs(
-                    image="redis:8.10.3",
+                    image="redis:8.12.0",
                     name="redis",
                     environment_variables=[],
                     ports=[
