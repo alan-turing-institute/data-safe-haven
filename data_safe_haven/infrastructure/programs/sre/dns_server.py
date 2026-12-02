@@ -303,3 +303,5 @@ class SREDnsServerComponent(ComponentResource):
         self.password_admin = password_admin
         self.readiness_check = dns_server_vm_component.readiness_check
         self.virtual_network = virtual_network
+
+        self.register_outputs({})
