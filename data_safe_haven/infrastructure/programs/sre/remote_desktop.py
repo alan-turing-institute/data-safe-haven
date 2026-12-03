@@ -24,6 +24,13 @@ from data_safe_haven.utility import FileReader, LogLevelParser
 class SRERemoteDesktopProps:
     """Properties for SRERemoteDesktopComponent"""
 
+    @staticmethod
+    def guacd_log_level_convert(log_level: str) -> str:
+        # guacd accepts "trace", "debug", "info", "warning" and "error", and exits
+        # on any other value, so "warn" must become "warning". The guacamole web
+        # application accepts "warn" and gets the unconverted level.
+        return "warning" if log_level == "warn" else log_level
+
     def __init__(
         self,
         admin_group_name: Input[str],
@@ -289,8 +296,10 @@ class SRERemoteDesktopComponent(ComponentResource):
                     environment_variables=[
                         containerinstance.EnvironmentVariableArgs(
                             name="LOG_LEVEL",
-                            value=LogLevelParser.service_logging_level(
-                                props.log_level, "guacamole", None
+                            value=SRERemoteDesktopProps.guacd_log_level_convert(
+                                LogLevelParser.service_logging_level(
+                                    props.log_level, "guacamole", None
+                                )
                             ),
                         ),
                     ],
